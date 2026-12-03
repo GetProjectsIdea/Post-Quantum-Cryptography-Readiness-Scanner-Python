@@ -66,14 +66,14 @@ Silence a reviewed line with a trailing comment: `hashlib.md5(data)  # pqc-scan:
 PQC Readiness Scanner  v1.0.0  (read-only, defensive)
 Scanned 11 files in examples/legacy-campus-portal
 Readiness score: 0/100 grade F
-Quantum-vulnerable 29 | deprecated 8 | weakened 1 | pq-safe 1
+Quantum-vulnerable 30 | deprecated 8 | weakened 1 | pq-safe 1
 
 Top findings:
   CRITICAL RSA 1024-bit     app/old_backup.py:5  [python-ast]
   HIGH     RSA 2048-bit     app/auth.py:11  [python-ast]
   ...
 Migration plan:
-  1. RSA x16 -> ML-KEM-768 for encryption, ML-DSA-65 for signatures
+  1. RSA x17 -> ML-KEM-768 for encryption, ML-DSA-65 for signatures
   2. DH x2 -> ML-KEM-768 or hybrid X25519MLKEM768
   3. ECDH x4 -> ML-KEM-768 or hybrid X25519MLKEM768
 ```
