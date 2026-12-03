@@ -78,6 +78,12 @@ Migration plan:
   3. ECDH x4 -> ML-KEM-768 or hybrid X25519MLKEM768
 ```
 
+![pqc-scan terminal report](docs/screenshots/post-quantum-cryptography-scanner-terminal-report.webp)
+
+![Architecture](docs/screenshots/post-quantum-cryptography-scanner-architecture.webp)
+
+![Migration map](docs/screenshots/post-quantum-cryptography-scanner-migration-map.webp)
+
 Full sample reports are in [`samples/`](samples/), including a CycloneDX CBOM and a SARIF file.
 
 ## How the score works
