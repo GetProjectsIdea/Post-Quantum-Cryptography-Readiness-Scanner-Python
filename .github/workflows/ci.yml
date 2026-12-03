@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check .
+      - name: Test
+        run: pytest -v --cov=pqc_scanner --cov-report=term
+      - name: Demo scan (legacy example must fail the gate, PQ-ready example must pass)
+        run: |
+          if pqc-scan scan examples/legacy-campus-portal --no-color --fail-on high; then exit 1; fi
+          echo "legacy example correctly failed the gate"
+          pqc-scan scan examples/pq-ready-service --no-color --fail-on high --min-score 90

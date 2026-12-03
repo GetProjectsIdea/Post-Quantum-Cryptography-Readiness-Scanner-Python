@@ -1,0 +1,893 @@
+{
+  "tool": "pqc-readiness-scanner",
+  "version": "1.0.0",
+  "root": "examples/legacy-campus-portal",
+  "scanned_at": "2026-12-03T04:30:00+00:00",
+  "files_scanned": 11,
+  "readiness": {
+    "score": 0,
+    "grade": "F",
+    "counts": {
+      "vulnerable": 30,
+      "deprecated": 8,
+      "weakened": 1,
+      "pq-safe": 1
+    },
+    "pq_ready_signals": [
+      "SHA-384"
+    ]
+  },
+  "algorithms": {
+    "RSA": 17,
+    "ECDSA": 5,
+    "ECDH": 4,
+    "3DES": 2,
+    "DH": 2,
+    "MD5": 2,
+    "SHA-1": 2,
+    "EdDSA": 1,
+    "SHA-384": 1,
+    "TLS1.0": 1,
+    "TLS1.1": 1,
+    "TLS1.2": 1,
+    "X25519": 1
+  },
+  "migration_plan": [
+    {
+      "algorithm": "RSA",
+      "family": "encryption/signature",
+      "status": "vulnerable",
+      "severity": "critical",
+      "occurrences": 17,
+      "files": [
+        "app/auth.py",
+        "app/old_backup.py",
+        "app/requirements.txt",
+        "certs/portal.crt",
+        "deploy/authorized_keys",
+        "deploy/config.yaml",
+        "deploy/sshd_config",
+        "services/fees/FeeSigner.java",
+        "services/notify/index.js",
+        "services/notify/package.json"
+      ],
+      "replacement": "Key transport: ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0. Signatures: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing",
+      "why": "Factoring is solved by Shor's algorithm. NIST IR 8547 deprecates RSA-2048 after 2030.",
+      "step": 1
+    },
+    {
+      "algorithm": "DH",
+      "family": "key-exchange",
+      "status": "vulnerable",
+      "severity": "high",
+      "occurrences": 2,
+      "files": [
+        "deploy/nginx.conf",
+        "deploy/sshd_config"
+      ],
+      "replacement": "ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0",
+      "why": "Finite-field Diffie-Hellman is solved by Shor's algorithm.",
+      "step": 2
+    },
+    {
+      "algorithm": "ECDH",
+      "family": "key-exchange",
+      "status": "vulnerable",
+      "severity": "high",
+      "occurrences": 4,
+      "files": [
+        "deploy/nginx.conf",
+        "deploy/sshd_config",
+        "services/notify/index.js"
+      ],
+      "replacement": "ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0",
+      "why": "Harvest-now-decrypt-later: recorded traffic can be decrypted later.",
+      "step": 3
+    },
+    {
+      "algorithm": "X25519",
+      "family": "key-exchange",
+      "status": "vulnerable",
+      "severity": "medium",
+      "occurrences": 1,
+      "files": [
+        "deploy/sshd_config"
+      ],
+      "replacement": "Hybrid X25519MLKEM768 (keeps X25519 and adds ML-KEM)",
+      "why": "Fine classically; pair it with ML-KEM in a hybrid key exchange.",
+      "step": 4
+    },
+    {
+      "algorithm": "ECDSA",
+      "family": "signature",
+      "status": "vulnerable",
+      "severity": "high",
+      "occurrences": 5,
+      "files": [
+        "app/auth.py",
+        "deploy/config.yaml",
+        "deploy/sshd_config",
+        "services/fees/FeeSigner.java",
+        "services/notify/package.json"
+      ],
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing",
+      "why": "Elliptic-curve discrete log is solved by Shor's algorithm.",
+      "step": 5
+    },
+    {
+      "algorithm": "EdDSA",
+      "family": "signature",
+      "status": "vulnerable",
+      "severity": "medium",
+      "occurrences": 1,
+      "files": [
+        "deploy/authorized_keys"
+      ],
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing",
+      "why": "Ed25519/Ed448 are modern and safe classically, but still elliptic-curve.",
+      "step": 6
+    },
+    {
+      "algorithm": "TLS1.0",
+      "family": "protocol",
+      "status": "deprecated",
+      "severity": "high",
+      "occurrences": 1,
+      "files": [
+        "deploy/nginx.conf"
+      ],
+      "replacement": "TLS 1.3",
+      "why": "Deprecated by RFC 8996.",
+      "step": 7
+    },
+    {
+      "algorithm": "TLS1.1",
+      "family": "protocol",
+      "status": "deprecated",
+      "severity": "high",
+      "occurrences": 1,
+      "files": [
+        "deploy/nginx.conf"
+      ],
+      "replacement": "TLS 1.3",
+      "why": "Deprecated by RFC 8996.",
+      "step": 8
+    },
+    {
+      "algorithm": "TLS1.2",
+      "family": "protocol",
+      "status": "weakened",
+      "severity": "low",
+      "occurrences": 1,
+      "files": [
+        "deploy/nginx.conf"
+      ],
+      "replacement": "TLS 1.3 with post-quantum hybrid groups",
+      "why": "Post-quantum key exchange is only standardised for TLS 1.3.",
+      "step": 9
+    },
+    {
+      "algorithm": "MD5",
+      "family": "hash",
+      "status": "deprecated",
+      "severity": "high",
+      "occurrences": 2,
+      "files": [
+        "app/auth.py",
+        "services/notify/index.js"
+      ],
+      "replacement": "SHA-256 or SHA-384 (SHA3-256 also fine)",
+      "why": "Collisions are practical today, no quantum computer needed.",
+      "step": 10
+    },
+    {
+      "algorithm": "SHA-1",
+      "family": "hash",
+      "status": "deprecated",
+      "severity": "medium",
+      "occurrences": 2,
+      "files": [
+        "app/auth.py",
+        "services/fees/FeeSigner.java"
+      ],
+      "replacement": "SHA-256 or SHA-384",
+      "why": "Practical collisions since 2017 (SHAttered).",
+      "step": 11
+    },
+    {
+      "algorithm": "3DES",
+      "family": "symmetric",
+      "status": "deprecated",
+      "severity": "medium",
+      "occurrences": 2,
+      "files": [
+        "app/old_backup.py",
+        "deploy/nginx.conf"
+      ],
+      "replacement": "AES-256-GCM",
+      "why": "64-bit block size; disallowed by NIST after 2023.",
+      "step": 12
+    }
+  ],
+  "findings": [
+    {
+      "algorithm": "RSA",
+      "file": "app/old_backup.py",
+      "line": 5,
+      "detector": "python-ast",
+      "evidence": "ADMIN_KEY = RSA.generate(1024)",
+      "key_size": 1024,
+      "confidence": "high",
+      "extra": {
+        "call": "Crypto.PublicKey.RSA.generate"
+      },
+      "status": "vulnerable",
+      "severity": "critical",
+      "family": "encryption/signature",
+      "replacement": "Key transport: ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0. Signatures: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing",
+      "note": "Factoring is solved by Shor's algorithm. NIST IR 8547 deprecates RSA-2048 after 2030.",
+      "id": "c3ab084306b638a4"
+    },
+    {
+      "algorithm": "RSA",
+      "file": "app/auth.py",
+      "line": 11,
+      "detector": "python-ast",
+      "evidence": "return rsa.generate_private_key(public_exponent=65537, key_size=2048)",
+      "key_size": 2048,
+      "confidence": "high",
+      "extra": {
+        "call": "cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key"
+      },
+      "status": "vulnerable",
+      "severity": "high",
+      "family": "encryption/signature",
+      "replacement": "Key transport: ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0. Signatures: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing",
+      "note": "Factoring is solved by Shor's algorithm. NIST IR 8547 deprecates RSA-2048 after 2030.",
+      "id": "333b283d95f2a279"
+    },
+    {
+      "algorithm": "RSA",
+      "file": "app/auth.py",
+      "line": 15,
+      "detector": "python-ast",
+      "evidence": "return jwt.encode({\"sub\": roll_no}, private_key, algorithm=\"RS256\")",
+      "key_size": null,
+      "confidence": "high",
+      "extra": {
+        "call": "jwt.encode",
+        "jwt_alg": "RS256"
+      },
+      "status": "vulnerable",
+      "severity": "high",
+      "family": "encryption/signature",
+      "replacement": "Key transport: ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0. Signatures: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing",
+      "note": "Factoring is solved by Shor's algorithm. NIST IR 8547 deprecates RSA-2048 after 2030.",
+      "id": "b6204362fda5a7ef"
+    },
+    {
+      "algorithm": "RSA",
+      "file": "app/auth.py",
+      "line": 19,
+      "detector": "python-ast",
+      "evidence": "return jwt.decode(token, public_key, algorithms=[\"RS256\"])",
+      "key_size": null,
+      "confidence": "high",
+      "extra": {
+        "call": "jwt.decode",
+        "jwt_alg": "RS256"
+      },
+      "status": "vulnerable",
+      "severity": "high",
+      "family": "encryption/signature",
+      "replacement": "Key transport: ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0. Signatures: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing",
+      "note": "Factoring is solved by Shor's algorithm. NIST IR 8547 deprecates RSA-2048 after 2030.",
+      "id": "897244e040b91737"
+    },
+    {
+      "algorithm": "RSA",
+      "file": "app/auth.py",
+      "line": 23,
+      "detector": "python-ast",
+      "evidence": "return public_key.encrypt(marks, padding.OAEP(mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None))",
+      "key_size": null,
+      "confidence": "high",
+      "extra": {
+        "call": "cryptography.hazmat.primitives.asymmetric.padding.OAEP"
+      },
+      "status": "vulnerable",
+      "severity": "high",
+      "family": "encryption/signature",
+      "replacement": "Key transport: ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0. Signatures: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing",
+      "note": "Factoring is solved by Shor's algorithm. NIST IR 8547 deprecates RSA-2048 after 2030.",
+      "id": "f143f91126316016"
+    },
+    {
+      "algorithm": "ECDSA",
+      "file": "app/auth.py",
+      "line": 27,
+      "detector": "python-ast",
+      "evidence": "return ec.generate_private_key(ec.SECP256R1())",
+      "key_size": null,
+      "confidence": "high",
+      "extra": {
+        "call": "cryptography.hazmat.primitives.asymmetric.ec.generate_private_key"
+      },
+      "status": "vulnerable",
+      "severity": "high",
+      "family": "signature",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing",
+      "note": "Elliptic-curve discrete log is solved by Shor's algorithm.",
+      "id": "abf4da9a56310187"
+    },
+    {
+      "algorithm": "MD5",
+      "file": "app/auth.py",
+      "line": 31,
+      "detector": "python-ast",
+      "evidence": "return hashlib.md5(password.encode()).hexdigest()",
+      "key_size": null,
+      "confidence": "high",
+      "extra": {
+        "call": "hashlib.md5"
+      },
+      "status": "deprecated",
+      "severity": "high",
+      "family": "hash",
+      "replacement": "SHA-256 or SHA-384 (SHA3-256 also fine)",
+      "note": "Collisions are practical today, no quantum computer needed.",
+      "id": "7d186c5ca5c55784"
+    },
+    {
+      "algorithm": "RSA",
+      "file": "app/requirements.txt",
+      "line": 5,
+      "detector": "dependency",
+      "evidence": "rsa==4.9",
+      "key_size": null,
+      "confidence": "high",
+      "extra": {
+        "package": "rsa",
+        "version": "==4.9"
+      },
+      "status": "vulnerable",
+      "severity": "high",
+      "family": "encryption/signature",
+      "replacement": "Key transport: ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0. Signatures: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing",
+      "note": "Factoring is solved by Shor's algorithm. NIST IR 8547 deprecates RSA-2048 after 2030.",
+      "id": "d6fbfb0e54851d39"
+    },
+    {
+      "algorithm": "RSA",
+      "file": "certs/portal.crt",
+      "line": 1,
+      "detector": "certificate",
+      "evidence": "certificate CN=portal.example.edu",
+      "key_size": 2048,
+      "confidence": "high",
+      "extra": {
+        "subject": "CN=portal.example.edu",
+        "not_after": "2028-04-05",
+        "expired": false
+      },
+      "status": "vulnerable",
+      "severity": "high",
+      "family": "encryption/signature",
+      "replacement": "Key transport: ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0. Signatures: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing",
+      "note": "Factoring is solved by Shor's algorithm. NIST IR 8547 deprecates RSA-2048 after 2030.",
+      "id": "9442938243f7b61e"
+    },
+    {
+      "algorithm": "RSA",
+      "file": "deploy/authorized_keys",
+      "line": 2,
+      "detector": "ssh-public-key",
+      "evidence": "ssh-rsa",
+      "key_size": 3072,
+      "confidence": "high",
+      "status": "vulnerable",
+      "severity": "high",
+      "family": "encryption/signature",
+      "replacement": "Key transport: ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0. Signatures: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing",
+      "note": "Factoring is solved by Shor's algorithm. NIST IR 8547 deprecates RSA-2048 after 2030.",
+      "id": "fd5ba990c3fdf988"
+    },
+    {
+      "algorithm": "ECDSA",
+      "file": "deploy/config.yaml",
+      "line": 2,
+      "detector": "config-jwt",
+      "evidence": "jwt_algorithm: ES256",
+      "key_size": null,
+      "confidence": "high",
+      "extra": {
+        "jwt_alg": "ES256"
+      },
+      "status": "vulnerable",
+      "severity": "high",
+      "family": "signature",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing",
+      "note": "Elliptic-curve discrete log is solved by Shor's algorithm.",
+      "id": "e7b1aaaef403f045"
+    },
+    {
+      "algorithm": "RSA",
+      "file": "deploy/config.yaml",
+      "line": 5,
+      "detector": "config-key",
+      "evidence": "key_type: RSA",
+      "key_size": null,
+      "confidence": "medium",
+      "status": "vulnerable",
+      "severity": "high",
+      "family": "encryption/signature",
+      "replacement": "Key transport: ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0. Signatures: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing",
+      "note": "Factoring is solved by Shor's algorithm. NIST IR 8547 deprecates RSA-2048 after 2030.",
+      "id": "43c60c6b36f24578"
+    },
+    {
+      "algorithm": "RSA",
+      "file": "deploy/config.yaml",
+      "line": 6,
+      "detector": "config-key",
+      "evidence": "rsa_key_size: 2048",
+      "key_size": 2048,
+      "confidence": "medium",
+      "status": "vulnerable",
+      "severity": "high",
+      "family": "encryption/signature",
+      "replacement": "Key transport: ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0. Signatures: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing",
+      "note": "Factoring is solved by Shor's algorithm. NIST IR 8547 deprecates RSA-2048 after 2030.",
+      "id": "1d2c6cb7070807f5"
+    },
+    {
+      "algorithm": "TLS1.0",
+      "file": "deploy/nginx.conf",
+      "line": 6,
+      "detector": "config-tls",
+      "evidence": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "key_size": null,
+      "confidence": "high",
+      "status": "deprecated",
+      "severity": "high",
+      "family": "protocol",
+      "replacement": "TLS 1.3",
+      "note": "Deprecated by RFC 8996.",
+      "id": "4bfb89f98a861ab3"
+    },
+    {
+      "algorithm": "TLS1.1",
+      "file": "deploy/nginx.conf",
+      "line": 6,
+      "detector": "config-tls",
+      "evidence": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "key_size": null,
+      "confidence": "high",
+      "status": "deprecated",
+      "severity": "high",
+      "family": "protocol",
+      "replacement": "TLS 1.3",
+      "note": "Deprecated by RFC 8996.",
+      "id": "784178b559a2187b"
+    },
+    {
+      "algorithm": "DH",
+      "file": "deploy/nginx.conf",
+      "line": 7,
+      "detector": "config-tls",
+      "evidence": "ssl_ciphers ECDHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-SHA:DES-CBC3-SHA;",
+      "key_size": null,
+      "confidence": "medium",
+      "status": "vulnerable",
+      "severity": "high",
+      "family": "key-exchange",
+      "replacement": "ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0",
+      "note": "Finite-field Diffie-Hellman is solved by Shor's algorithm.",
+      "id": "780207e7eafed6ac"
+    },
+    {
+      "algorithm": "ECDH",
+      "file": "deploy/nginx.conf",
+      "line": 7,
+      "detector": "config-tls",
+      "evidence": "ssl_ciphers ECDHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-SHA:DES-CBC3-SHA;",
+      "key_size": null,
+      "confidence": "medium",
+      "status": "vulnerable",
+      "severity": "high",
+      "family": "key-exchange",
+      "replacement": "ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0",
+      "note": "Harvest-now-decrypt-later: recorded traffic can be decrypted later.",
+      "id": "af9822d6e7302f5c"
+    },
+    {
+      "algorithm": "ECDH",
+      "file": "deploy/nginx.conf",
+      "line": 8,
+      "detector": "config-tls",
+      "evidence": "ssl_ecdh_curve prime256v1;",
+      "key_size": null,
+      "confidence": "high",
+      "status": "vulnerable",
+      "severity": "high",
+      "family": "key-exchange",
+      "replacement": "ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0",
+      "note": "Harvest-now-decrypt-later: recorded traffic can be decrypted later.",
+      "id": "d708c344fd3add7c"
+    },
+    {
+      "algorithm": "RSA",
+      "file": "deploy/sshd_config",
+      "line": 2,
+      "detector": "config-ssh",
+      "evidence": "HostKey /etc/ssh/ssh_host_rsa_key",
+      "key_size": null,
+      "confidence": "high",
+      "extra": {
+        "value": "/etc/ssh/ssh_host_rsa_key"
+      },
+      "status": "vulnerable",
+      "severity": "high",
+      "family": "encryption/signature",
+      "replacement": "Key transport: ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0. Signatures: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing",
+      "note": "Factoring is solved by Shor's algorithm. NIST IR 8547 deprecates RSA-2048 after 2030.",
+      "id": "1432e9207b9a4157"
+    },
+    {
+      "algorithm": "ECDSA",
+      "file": "deploy/sshd_config",
+      "line": 3,
+      "detector": "config-ssh",
+      "evidence": "HostKey /etc/ssh/ssh_host_ecdsa_key",
+      "key_size": null,
+      "confidence": "high",
+      "extra": {
+        "value": "/etc/ssh/ssh_host_ecdsa_key"
+      },
+      "status": "vulnerable",
+      "severity": "high",
+      "family": "signature",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing",
+      "note": "Elliptic-curve discrete log is solved by Shor's algorithm.",
+      "id": "feec72b8442181f5"
+    },
+    {
+      "algorithm": "DH",
+      "file": "deploy/sshd_config",
+      "line": 4,
+      "detector": "config-ssh",
+      "evidence": "KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256,diffie-hellman-group14-sha256",
+      "key_size": null,
+      "confidence": "high",
+      "extra": {
+        "value": "diffie-hellman-group14-sha256"
+      },
+      "status": "vulnerable",
+      "severity": "high",
+      "family": "key-exchange",
+      "replacement": "ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0",
+      "note": "Finite-field Diffie-Hellman is solved by Shor's algorithm.",
+      "id": "bc79f1b039989895"
+    },
+    {
+      "algorithm": "ECDH",
+      "file": "deploy/sshd_config",
+      "line": 4,
+      "detector": "config-ssh",
+      "evidence": "KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256,diffie-hellman-group14-sha256",
+      "key_size": null,
+      "confidence": "high",
+      "extra": {
+        "value": "ecdh-sha2-nistp256"
+      },
+      "status": "vulnerable",
+      "severity": "high",
+      "family": "key-exchange",
+      "replacement": "ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0",
+      "note": "Harvest-now-decrypt-later: recorded traffic can be decrypted later.",
+      "id": "48f9bb0c4ef56f51"
+    },
+    {
+      "algorithm": "RSA",
+      "file": "services/fees/FeeSigner.java",
+      "line": 6,
+      "detector": "source-pattern",
+      "evidence": "KeyPairGenerator g = KeyPairGenerator.getInstance(\"RSA\");",
+      "key_size": 3072,
+      "confidence": "high",
+      "status": "vulnerable",
+      "severity": "high",
+      "family": "encryption/signature",
+      "replacement": "Key transport: ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0. Signatures: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing",
+      "note": "Factoring is solved by Shor's algorithm. NIST IR 8547 deprecates RSA-2048 after 2030.",
+      "id": "e69bcc6f3b566a36"
+    },
+    {
+      "algorithm": "ECDSA",
+      "file": "services/fees/FeeSigner.java",
+      "line": 12,
+      "detector": "source-pattern",
+      "evidence": "Signature s = Signature.getInstance(\"SHA256withECDSA\");",
+      "key_size": null,
+      "confidence": "high",
+      "status": "vulnerable",
+      "severity": "high",
+      "family": "signature",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing",
+      "note": "Elliptic-curve discrete log is solved by Shor's algorithm.",
+      "id": "0fbeced9fbe34d90"
+    },
+    {
+      "algorithm": "RSA",
+      "file": "services/notify/index.js",
+      "line": 4,
+      "detector": "source-pattern",
+      "evidence": "const { publicKey, privateKey } = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });",
+      "key_size": 2048,
+      "confidence": "high",
+      "status": "vulnerable",
+      "severity": "high",
+      "family": "encryption/signature",
+      "replacement": "Key transport: ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0. Signatures: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing",
+      "note": "Factoring is solved by Shor's algorithm. NIST IR 8547 deprecates RSA-2048 after 2030.",
+      "id": "c9a1f04b13793266"
+    },
+    {
+      "algorithm": "ECDH",
+      "file": "services/notify/index.js",
+      "line": 5,
+      "detector": "source-pattern",
+      "evidence": "const ecdh = crypto.createECDH('prime256v1');",
+      "key_size": null,
+      "confidence": "high",
+      "status": "vulnerable",
+      "severity": "high",
+      "family": "key-exchange",
+      "replacement": "ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0",
+      "note": "Harvest-now-decrypt-later: recorded traffic can be decrypted later.",
+      "id": "946791fe63a20b71"
+    },
+    {
+      "algorithm": "MD5",
+      "file": "services/notify/index.js",
+      "line": 8,
+      "detector": "source-pattern",
+      "evidence": "return crypto.createHash('md5').update(text).digest('hex');",
+      "key_size": null,
+      "confidence": "high",
+      "status": "deprecated",
+      "severity": "high",
+      "family": "hash",
+      "replacement": "SHA-256 or SHA-384 (SHA3-256 also fine)",
+      "note": "Collisions are practical today, no quantum computer needed.",
+      "id": "b7e6c3af8f4e4dad"
+    },
+    {
+      "algorithm": "RSA",
+      "file": "services/notify/package.json",
+      "line": 6,
+      "detector": "dependency",
+      "evidence": "\"node-rsa\": \"^1.1.1\",",
+      "key_size": null,
+      "confidence": "high",
+      "extra": {
+        "package": "node-rsa",
+        "version": "^1.1.1"
+      },
+      "status": "vulnerable",
+      "severity": "high",
+      "family": "encryption/signature",
+      "replacement": "Key transport: ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0. Signatures: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing",
+      "note": "Factoring is solved by Shor's algorithm. NIST IR 8547 deprecates RSA-2048 after 2030.",
+      "id": "ea1a549d3bbde8d3"
+    },
+    {
+      "algorithm": "ECDSA",
+      "file": "services/notify/package.json",
+      "line": 7,
+      "detector": "dependency",
+      "evidence": "\"elliptic\": \"^6.5.7\"",
+      "key_size": null,
+      "confidence": "high",
+      "extra": {
+        "package": "elliptic",
+        "version": "^6.5.7"
+      },
+      "status": "vulnerable",
+      "severity": "high",
+      "family": "signature",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing",
+      "note": "Elliptic-curve discrete log is solved by Shor's algorithm.",
+      "id": "a3e6d52ef5105b94"
+    },
+    {
+      "algorithm": "SHA-1",
+      "file": "app/auth.py",
+      "line": 35,
+      "detector": "python-ast",
+      "evidence": "return hashlib.sha1(data).hexdigest()",
+      "key_size": null,
+      "confidence": "high",
+      "extra": {
+        "call": "hashlib.sha1"
+      },
+      "status": "deprecated",
+      "severity": "medium",
+      "family": "hash",
+      "replacement": "SHA-256 or SHA-384",
+      "note": "Practical collisions since 2017 (SHAttered).",
+      "id": "d647e729b3133a52"
+    },
+    {
+      "algorithm": "3DES",
+      "file": "app/old_backup.py",
+      "line": 9,
+      "detector": "python-ast",
+      "evidence": "return DES3.new(key, DES3.MODE_CBC, iv).encrypt(blob)",
+      "key_size": null,
+      "confidence": "high",
+      "extra": {
+        "call": "Crypto.Cipher.DES3.new"
+      },
+      "status": "deprecated",
+      "severity": "medium",
+      "family": "symmetric",
+      "replacement": "AES-256-GCM",
+      "note": "64-bit block size; disallowed by NIST after 2023.",
+      "id": "b70d361a6e1d1d82"
+    },
+    {
+      "algorithm": "EdDSA",
+      "file": "deploy/authorized_keys",
+      "line": 1,
+      "detector": "ssh-public-key",
+      "evidence": "ssh-ed25519",
+      "key_size": null,
+      "confidence": "high",
+      "status": "vulnerable",
+      "severity": "medium",
+      "family": "signature",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing",
+      "note": "Ed25519/Ed448 are modern and safe classically, but still elliptic-curve.",
+      "id": "2991506f1ee5228f"
+    },
+    {
+      "algorithm": "3DES",
+      "file": "deploy/nginx.conf",
+      "line": 7,
+      "detector": "config-tls",
+      "evidence": "ssl_ciphers ECDHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-SHA:DES-CBC3-SHA;",
+      "key_size": null,
+      "confidence": "high",
+      "status": "deprecated",
+      "severity": "medium",
+      "family": "symmetric",
+      "replacement": "AES-256-GCM",
+      "note": "64-bit block size; disallowed by NIST after 2023.",
+      "id": "24d3b7221421a8c4"
+    },
+    {
+      "algorithm": "X25519",
+      "file": "deploy/sshd_config",
+      "line": 4,
+      "detector": "config-ssh",
+      "evidence": "KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256,diffie-hellman-group14-sha256",
+      "key_size": null,
+      "confidence": "high",
+      "extra": {
+        "value": "curve25519-sha256"
+      },
+      "status": "vulnerable",
+      "severity": "medium",
+      "family": "key-exchange",
+      "replacement": "Hybrid X25519MLKEM768 (keeps X25519 and adds ML-KEM)",
+      "note": "Fine classically; pair it with ML-KEM in a hybrid key exchange.",
+      "id": "ea48f7dc888280a4"
+    },
+    {
+      "algorithm": "SHA-1",
+      "file": "services/fees/FeeSigner.java",
+      "line": 19,
+      "detector": "source-pattern",
+      "evidence": "return MessageDigest.getInstance(\"SHA-1\").digest(data);",
+      "key_size": null,
+      "confidence": "high",
+      "status": "deprecated",
+      "severity": "medium",
+      "family": "hash",
+      "replacement": "SHA-256 or SHA-384",
+      "note": "Practical collisions since 2017 (SHAttered).",
+      "id": "245ed2662487e7b3"
+    },
+    {
+      "algorithm": "RSA",
+      "file": "app/requirements.txt",
+      "line": 2,
+      "detector": "dependency",
+      "evidence": "pyjwt[crypto]==2.9.0",
+      "key_size": null,
+      "confidence": "low",
+      "extra": {
+        "package": "pyjwt",
+        "version": "==2.9.0"
+      },
+      "status": "vulnerable",
+      "severity": "low",
+      "family": "encryption/signature",
+      "replacement": "Key transport: ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0. Signatures: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing",
+      "note": "Factoring is solved by Shor's algorithm. NIST IR 8547 deprecates RSA-2048 after 2030.",
+      "id": "d0f748ac53f093bc"
+    },
+    {
+      "algorithm": "RSA",
+      "file": "app/requirements.txt",
+      "line": 4,
+      "detector": "dependency",
+      "evidence": "pycryptodome==3.20.0",
+      "key_size": null,
+      "confidence": "low",
+      "extra": {
+        "package": "pycryptodome",
+        "version": "==3.20.0"
+      },
+      "status": "vulnerable",
+      "severity": "low",
+      "family": "encryption/signature",
+      "replacement": "Key transport: ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0. Signatures: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing",
+      "note": "Factoring is solved by Shor's algorithm. NIST IR 8547 deprecates RSA-2048 after 2030.",
+      "id": "fc1e10c181c6afed"
+    },
+    {
+      "algorithm": "TLS1.2",
+      "file": "deploy/nginx.conf",
+      "line": 6,
+      "detector": "config-tls",
+      "evidence": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "key_size": null,
+      "confidence": "high",
+      "status": "weakened",
+      "severity": "low",
+      "family": "protocol",
+      "replacement": "TLS 1.3 with post-quantum hybrid groups",
+      "note": "Post-quantum key exchange is only standardised for TLS 1.3.",
+      "id": "1e3abcb2f30e3d73"
+    },
+    {
+      "algorithm": "RSA",
+      "file": "services/notify/package.json",
+      "line": 5,
+      "detector": "dependency",
+      "evidence": "\"jsonwebtoken\": \"^9.0.2\",",
+      "key_size": null,
+      "confidence": "low",
+      "extra": {
+        "package": "jsonwebtoken",
+        "version": "^9.0.2"
+      },
+      "status": "vulnerable",
+      "severity": "low",
+      "family": "encryption/signature",
+      "replacement": "Key transport: ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0. Signatures: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing",
+      "note": "Factoring is solved by Shor's algorithm. NIST IR 8547 deprecates RSA-2048 after 2030.",
+      "id": "24336a2609c3a87f"
+    },
+    {
+      "algorithm": "SHA-384",
+      "file": "app/auth.py",
+      "line": 39,
+      "detector": "python-ast",
+      "evidence": "return hashlib.sha384(data).hexdigest()",
+      "key_size": null,
+      "confidence": "high",
+      "extra": {
+        "call": "hashlib.sha384"
+      },
+      "status": "pq-safe",
+      "severity": "info",
+      "family": "hash",
+      "replacement": "-",
+      "note": "CNSA 2.0 approved.",
+      "id": "ab3a75a6915537fc"
+    }
+  ]
+}

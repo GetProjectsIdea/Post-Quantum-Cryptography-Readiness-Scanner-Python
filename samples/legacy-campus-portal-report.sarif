@@ -1,0 +1,996 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "pqc-readiness-scanner",
+          "version": "1.0.0",
+          "rules": [
+            {
+              "id": "PQC-RSA",
+              "name": "RSA",
+              "shortDescription": {
+                "text": "RSA is vulnerable"
+              },
+              "help": {
+                "text": "Replace with: Key transport: ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0. Signatures: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing. Factoring is solved by Shor's algorithm. NIST IR 8547 deprecates RSA-2048 after 2030."
+              }
+            },
+            {
+              "id": "PQC-ECDSA",
+              "name": "ECDSA",
+              "shortDescription": {
+                "text": "ECDSA is vulnerable"
+              },
+              "help": {
+                "text": "Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing. Elliptic-curve discrete log is solved by Shor's algorithm."
+              }
+            },
+            {
+              "id": "PQC-MD5",
+              "name": "MD5",
+              "shortDescription": {
+                "text": "MD5 is deprecated"
+              },
+              "help": {
+                "text": "Replace with: SHA-256 or SHA-384 (SHA3-256 also fine). Collisions are practical today, no quantum computer needed."
+              }
+            },
+            {
+              "id": "PQC-TLS1.0",
+              "name": "TLS1.0",
+              "shortDescription": {
+                "text": "TLS1.0 is deprecated"
+              },
+              "help": {
+                "text": "Replace with: TLS 1.3. Deprecated by RFC 8996."
+              }
+            },
+            {
+              "id": "PQC-TLS1.1",
+              "name": "TLS1.1",
+              "shortDescription": {
+                "text": "TLS1.1 is deprecated"
+              },
+              "help": {
+                "text": "Replace with: TLS 1.3. Deprecated by RFC 8996."
+              }
+            },
+            {
+              "id": "PQC-DH",
+              "name": "DH",
+              "shortDescription": {
+                "text": "DH is vulnerable"
+              },
+              "help": {
+                "text": "Replace with: ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0. Finite-field Diffie-Hellman is solved by Shor's algorithm."
+              }
+            },
+            {
+              "id": "PQC-ECDH",
+              "name": "ECDH",
+              "shortDescription": {
+                "text": "ECDH is vulnerable"
+              },
+              "help": {
+                "text": "Replace with: ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0. Harvest-now-decrypt-later: recorded traffic can be decrypted later."
+              }
+            },
+            {
+              "id": "PQC-SHA-1",
+              "name": "SHA-1",
+              "shortDescription": {
+                "text": "SHA-1 is deprecated"
+              },
+              "help": {
+                "text": "Replace with: SHA-256 or SHA-384. Practical collisions since 2017 (SHAttered)."
+              }
+            },
+            {
+              "id": "PQC-3DES",
+              "name": "3DES",
+              "shortDescription": {
+                "text": "3DES is deprecated"
+              },
+              "help": {
+                "text": "Replace with: AES-256-GCM. 64-bit block size; disallowed by NIST after 2023."
+              }
+            },
+            {
+              "id": "PQC-EdDSA",
+              "name": "EdDSA",
+              "shortDescription": {
+                "text": "EdDSA is vulnerable"
+              },
+              "help": {
+                "text": "Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing. Ed25519/Ed448 are modern and safe classically, but still elliptic-curve."
+              }
+            },
+            {
+              "id": "PQC-X25519",
+              "name": "X25519",
+              "shortDescription": {
+                "text": "X25519 is vulnerable"
+              },
+              "help": {
+                "text": "Replace with: Hybrid X25519MLKEM768 (keeps X25519 and adds ML-KEM). Fine classically; pair it with ML-KEM in a hybrid key exchange."
+              }
+            },
+            {
+              "id": "PQC-TLS1.2",
+              "name": "TLS1.2",
+              "shortDescription": {
+                "text": "TLS1.2 is weakened"
+              },
+              "help": {
+                "text": "Replace with: TLS 1.3 with post-quantum hybrid groups. Post-quantum key exchange is only standardised for TLS 1.3."
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "PQC-RSA",
+          "level": "error",
+          "message": {
+            "text": "RSA (vulnerable) found by python-ast"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "c3ab084306b638a4"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/old_backup.py"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-RSA",
+          "level": "error",
+          "message": {
+            "text": "RSA (vulnerable) found by python-ast"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "333b283d95f2a279"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/auth.py"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-RSA",
+          "level": "error",
+          "message": {
+            "text": "RSA (vulnerable) found by python-ast"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "b6204362fda5a7ef"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/auth.py"
+                },
+                "region": {
+                  "startLine": 15
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-RSA",
+          "level": "error",
+          "message": {
+            "text": "RSA (vulnerable) found by python-ast"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "897244e040b91737"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/auth.py"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-RSA",
+          "level": "error",
+          "message": {
+            "text": "RSA (vulnerable) found by python-ast"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "f143f91126316016"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/auth.py"
+                },
+                "region": {
+                  "startLine": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-ECDSA",
+          "level": "error",
+          "message": {
+            "text": "ECDSA (vulnerable) found by python-ast"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "abf4da9a56310187"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/auth.py"
+                },
+                "region": {
+                  "startLine": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-MD5",
+          "level": "error",
+          "message": {
+            "text": "MD5 (deprecated) found by python-ast"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "7d186c5ca5c55784"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/auth.py"
+                },
+                "region": {
+                  "startLine": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-RSA",
+          "level": "error",
+          "message": {
+            "text": "RSA (vulnerable) found by dependency"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "d6fbfb0e54851d39"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/requirements.txt"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-RSA",
+          "level": "error",
+          "message": {
+            "text": "RSA (vulnerable) found by certificate"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "9442938243f7b61e"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "certs/portal.crt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-RSA",
+          "level": "error",
+          "message": {
+            "text": "RSA (vulnerable) found by ssh-public-key"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "fd5ba990c3fdf988"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "deploy/authorized_keys"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-ECDSA",
+          "level": "error",
+          "message": {
+            "text": "ECDSA (vulnerable) found by config-jwt"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "e7b1aaaef403f045"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "deploy/config.yaml"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-RSA",
+          "level": "error",
+          "message": {
+            "text": "RSA (vulnerable) found by config-key"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "43c60c6b36f24578"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "deploy/config.yaml"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-RSA",
+          "level": "error",
+          "message": {
+            "text": "RSA (vulnerable) found by config-key"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "1d2c6cb7070807f5"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "deploy/config.yaml"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-TLS1.0",
+          "level": "error",
+          "message": {
+            "text": "TLS1.0 (deprecated) found by config-tls"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "4bfb89f98a861ab3"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "deploy/nginx.conf"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-TLS1.1",
+          "level": "error",
+          "message": {
+            "text": "TLS1.1 (deprecated) found by config-tls"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "784178b559a2187b"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "deploy/nginx.conf"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-DH",
+          "level": "error",
+          "message": {
+            "text": "DH (vulnerable) found by config-tls"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "780207e7eafed6ac"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "deploy/nginx.conf"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-ECDH",
+          "level": "error",
+          "message": {
+            "text": "ECDH (vulnerable) found by config-tls"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "af9822d6e7302f5c"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "deploy/nginx.conf"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-ECDH",
+          "level": "error",
+          "message": {
+            "text": "ECDH (vulnerable) found by config-tls"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "d708c344fd3add7c"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "deploy/nginx.conf"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-RSA",
+          "level": "error",
+          "message": {
+            "text": "RSA (vulnerable) found by config-ssh"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "1432e9207b9a4157"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "deploy/sshd_config"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-ECDSA",
+          "level": "error",
+          "message": {
+            "text": "ECDSA (vulnerable) found by config-ssh"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "feec72b8442181f5"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "deploy/sshd_config"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-DH",
+          "level": "error",
+          "message": {
+            "text": "DH (vulnerable) found by config-ssh"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "bc79f1b039989895"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "deploy/sshd_config"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-ECDH",
+          "level": "error",
+          "message": {
+            "text": "ECDH (vulnerable) found by config-ssh"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "48f9bb0c4ef56f51"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "deploy/sshd_config"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-RSA",
+          "level": "error",
+          "message": {
+            "text": "RSA (vulnerable) found by source-pattern"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "e69bcc6f3b566a36"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/fees/FeeSigner.java"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-ECDSA",
+          "level": "error",
+          "message": {
+            "text": "ECDSA (vulnerable) found by source-pattern"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "0fbeced9fbe34d90"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/fees/FeeSigner.java"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-RSA",
+          "level": "error",
+          "message": {
+            "text": "RSA (vulnerable) found by source-pattern"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "c9a1f04b13793266"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/notify/index.js"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-ECDH",
+          "level": "error",
+          "message": {
+            "text": "ECDH (vulnerable) found by source-pattern"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "946791fe63a20b71"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/notify/index.js"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-MD5",
+          "level": "error",
+          "message": {
+            "text": "MD5 (deprecated) found by source-pattern"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "b7e6c3af8f4e4dad"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/notify/index.js"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-RSA",
+          "level": "error",
+          "message": {
+            "text": "RSA (vulnerable) found by dependency"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "ea1a549d3bbde8d3"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/notify/package.json"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-ECDSA",
+          "level": "error",
+          "message": {
+            "text": "ECDSA (vulnerable) found by dependency"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "a3e6d52ef5105b94"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/notify/package.json"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-SHA-1",
+          "level": "warning",
+          "message": {
+            "text": "SHA-1 (deprecated) found by python-ast"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "d647e729b3133a52"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/auth.py"
+                },
+                "region": {
+                  "startLine": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-3DES",
+          "level": "warning",
+          "message": {
+            "text": "3DES (deprecated) found by python-ast"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "b70d361a6e1d1d82"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/old_backup.py"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-EdDSA",
+          "level": "warning",
+          "message": {
+            "text": "EdDSA (vulnerable) found by ssh-public-key"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "2991506f1ee5228f"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "deploy/authorized_keys"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-3DES",
+          "level": "warning",
+          "message": {
+            "text": "3DES (deprecated) found by config-tls"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "24d3b7221421a8c4"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "deploy/nginx.conf"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-X25519",
+          "level": "warning",
+          "message": {
+            "text": "X25519 (vulnerable) found by config-ssh"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "ea48f7dc888280a4"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "deploy/sshd_config"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-SHA-1",
+          "level": "warning",
+          "message": {
+            "text": "SHA-1 (deprecated) found by source-pattern"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "245ed2662487e7b3"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/fees/FeeSigner.java"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-RSA",
+          "level": "note",
+          "message": {
+            "text": "RSA (vulnerable) found by dependency"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "d0f748ac53f093bc"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/requirements.txt"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-RSA",
+          "level": "note",
+          "message": {
+            "text": "RSA (vulnerable) found by dependency"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "fc1e10c181c6afed"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/requirements.txt"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-TLS1.2",
+          "level": "note",
+          "message": {
+            "text": "TLS1.2 (weakened) found by config-tls"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "1e3abcb2f30e3d73"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "deploy/nginx.conf"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PQC-RSA",
+          "level": "note",
+          "message": {
+            "text": "RSA (vulnerable) found by dependency"
+          },
+          "partialFingerprints": {
+            "pqcFinding/v1": "24336a2609c3a87f"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/notify/package.json"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,517 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-03T04:55:48+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "pqc-readiness-scanner",
+          "version": "1.0.0"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/3DES",
+      "name": "3DES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:status",
+          "value": "deprecated"
+        },
+        {
+          "name": "pqc:replacement",
+          "value": "AES-256-GCM"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/old_backup.py",
+            "line": 9
+          },
+          {
+            "location": "deploy/nginx.conf",
+            "line": 7
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/DH",
+      "name": "DH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:status",
+          "value": "vulnerable"
+        },
+        {
+          "name": "pqc:replacement",
+          "value": "ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "deploy/nginx.conf",
+            "line": 7
+          },
+          {
+            "location": "deploy/sshd_config",
+            "line": 4
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/ECDH",
+      "name": "ECDH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:status",
+          "value": "vulnerable"
+        },
+        {
+          "name": "pqc:replacement",
+          "value": "ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "deploy/nginx.conf",
+            "line": 7
+          },
+          {
+            "location": "deploy/nginx.conf",
+            "line": 8
+          },
+          {
+            "location": "deploy/sshd_config",
+            "line": 4
+          },
+          {
+            "location": "services/notify/index.js",
+            "line": 5
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/ECDSA",
+      "name": "ECDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:status",
+          "value": "vulnerable"
+        },
+        {
+          "name": "pqc:replacement",
+          "value": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/auth.py",
+            "line": 27
+          },
+          {
+            "location": "deploy/config.yaml",
+            "line": 2
+          },
+          {
+            "location": "deploy/sshd_config",
+            "line": 3
+          },
+          {
+            "location": "services/fees/FeeSigner.java",
+            "line": 12
+          },
+          {
+            "location": "services/notify/package.json",
+            "line": 7
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/EdDSA",
+      "name": "EdDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:status",
+          "value": "vulnerable"
+        },
+        {
+          "name": "pqc:replacement",
+          "value": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "deploy/authorized_keys",
+            "line": 1
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/MD5",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:status",
+          "value": "deprecated"
+        },
+        {
+          "name": "pqc:replacement",
+          "value": "SHA-256 or SHA-384 (SHA3-256 also fine)"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/auth.py",
+            "line": 31
+          },
+          {
+            "location": "services/notify/index.js",
+            "line": 8
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/RSA",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:status",
+          "value": "vulnerable"
+        },
+        {
+          "name": "pqc:replacement",
+          "value": "Key transport: ML-KEM-768 (FIPS 203), or hybrid X25519MLKEM768 in TLS 1.3; ML-KEM-1024 for CNSA 2.0. Signatures: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0; SLH-DSA (FIPS 205) or LMS/XMSS for firmware signing"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/old_backup.py",
+            "line": 5
+          },
+          {
+            "location": "app/auth.py",
+            "line": 11
+          },
+          {
+            "location": "app/auth.py",
+            "line": 15
+          },
+          {
+            "location": "app/auth.py",
+            "line": 19
+          },
+          {
+            "location": "app/auth.py",
+            "line": 23
+          },
+          {
+            "location": "app/requirements.txt",
+            "line": 5
+          },
+          {
+            "location": "certs/portal.crt",
+            "line": 1
+          },
+          {
+            "location": "deploy/authorized_keys",
+            "line": 2
+          },
+          {
+            "location": "deploy/config.yaml",
+            "line": 5
+          },
+          {
+            "location": "deploy/config.yaml",
+            "line": 6
+          },
+          {
+            "location": "deploy/sshd_config",
+            "line": 2
+          },
+          {
+            "location": "services/fees/FeeSigner.java",
+            "line": 6
+          },
+          {
+            "location": "services/notify/index.js",
+            "line": 4
+          },
+          {
+            "location": "services/notify/package.json",
+            "line": 6
+          },
+          {
+            "location": "app/requirements.txt",
+            "line": 2
+          },
+          {
+            "location": "app/requirements.txt",
+            "line": 4
+          },
+          {
+            "location": "services/notify/package.json",
+            "line": 5
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/SHA-1",
+      "name": "SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:status",
+          "value": "deprecated"
+        },
+        {
+          "name": "pqc:replacement",
+          "value": "SHA-256 or SHA-384"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/auth.py",
+            "line": 35
+          },
+          {
+            "location": "services/fees/FeeSigner.java",
+            "line": 19
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/SHA-384",
+      "name": "SHA-384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:status",
+          "value": "pq-safe"
+        },
+        {
+          "name": "pqc:replacement",
+          "value": "-"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/auth.py",
+            "line": 39
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/TLS1.0",
+      "name": "TLS1.0",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.0"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:status",
+          "value": "deprecated"
+        },
+        {
+          "name": "pqc:replacement",
+          "value": "TLS 1.3"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "deploy/nginx.conf",
+            "line": 6
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/TLS1.1",
+      "name": "TLS1.1",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.1"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:status",
+          "value": "deprecated"
+        },
+        {
+          "name": "pqc:replacement",
+          "value": "TLS 1.3"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "deploy/nginx.conf",
+            "line": 6
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/TLS1.2",
+      "name": "TLS1.2",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:status",
+          "value": "weakened"
+        },
+        {
+          "name": "pqc:replacement",
+          "value": "TLS 1.3 with post-quantum hybrid groups"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "deploy/nginx.conf",
+            "line": 6
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/X25519",
+      "name": "X25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:status",
+          "value": "vulnerable"
+        },
+        {
+          "name": "pqc:replacement",
+          "value": "Hybrid X25519MLKEM768 (keeps X25519 and adds ML-KEM)"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "deploy/sshd_config",
+            "line": 4
+          }
+        ]
+      }
+    }
+  ]
+}

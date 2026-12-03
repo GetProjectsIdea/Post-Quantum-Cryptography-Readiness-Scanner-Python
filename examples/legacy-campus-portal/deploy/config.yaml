@@ -1,0 +1,6 @@
+auth:
+  jwt_algorithm: ES256
+  token_ttl_minutes: 30
+storage:
+  key_type: RSA
+  rsa_key_size: 2048
